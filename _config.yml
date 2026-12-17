@@ -1,0 +1,6 @@
+# GitHub Pages builds every branch-deployed site with Jekyll.
+# The site itself is plain static HTML; this file only keeps the project
+# documentation and the brand source files out of the public website.
+exclude:
+  - README.md
+  - brand/

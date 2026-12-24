@@ -101,6 +101,9 @@ main:focus { outline: 0; }
 .group--lead img { width: 100%; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col); margin-top: clamp(3.5rem, 7vw, 6rem); }
 .pair img { width: 88%; margin-bottom: 2rem; }
+.group--service { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem var(--col); margin-top: clamp(3.5rem, 7vw, 6rem); padding-top: 1.75rem; border-top: 2px solid var(--navy); }
+.group--service p { margin-top: 1rem; max-width: 30em; }
+.group--service ul { margin-top: 0; } .group--service li:first-child { padding-top: 0; border-top: 0; }
 
 /* Hefei and documents */
 .rail figcaption { font-weight: 600; color: var(--navy); }
@@ -167,7 +170,7 @@ main:focus { outline: 0; }
   .place--cork, .place--hefei { left: calc(50% + 1rem); right: auto; top: auto; transform: none; }
   .place--cork { bottom: auto; top: 8.28%; left: 50%; translate: -.8rem calc(-100% - .9rem); background: none; }
   .place--hefei { bottom: 8.28%; translate: 0 50%; }
-  .ways li, .two, .intro--photo, .group--lead, .pair, .contact__top, .contact__who { grid-template-columns: minmax(0, 1fr); }
+  .ways li, .two, .intro--photo, .group--lead, .pair, .group--service, .contact__top, .contact__who { grid-template-columns: minmax(0, 1fr); }
   .ways li { row-gap: .35rem; }
   .table th, .table td { padding-right: 1rem; }
   .group--lead { gap: 2rem; } .pair img { width: 100%; }

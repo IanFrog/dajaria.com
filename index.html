@@ -25,25 +25,62 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script src="script.js?v=3" defer></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "DAJARIA",
-    "legalName": "Hefei Dajaria Import & Export Trading Co., Ltd.",
-    "alternateName": ["合肥得亚进出口贸易有限公司", "得亚"],
-    "url": "https://dajaria.com/",
-    "logo": "https://dajaria.com/assets/logo.png",
-    "email": "info@dajaria.com",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Room 715, 7th Floor, National New Energy and Intelligent Connected Vehicle Testing Center Project (Phase II), Southeast corner of Shanhaiguan Road and Nanfeihe Road, Baohe Economic Development Zone, Luogang Subdistrict, Baohe District",
-      "addressLocality": "Hefei", "addressRegion": "Anhui", "addressCountry": "CN"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://dajaria.com/#organization",
+      "name": "DAJARIA",
+      "legalName": "Hefei Dajaria Import & Export Trading Co., Ltd.",
+      "alternateName": [
+        "合肥得亚进出口贸易有限公司",
+        "得亚"
+      ],
+      "url": "https://dajaria.com/",
+      "logo": "https://dajaria.com/assets/logo.png",
+      "email": "info@dajaria.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Room 715, 7th Floor, National New Energy and Intelligent Connected Vehicle Testing Center Project (Phase II), Southeast corner of Shanhaiguan Road and Nanfeihe Road, Baohe Economic Development Zone, Luogang Subdistrict, Baohe District",
+        "addressLocality": "Hefei",
+        "addressRegion": "Anhui",
+        "addressCountry": "CN"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "sales@dajaria.com",
+        "telephone": "+353 83 161 4664",
+        "areaServed": "EU",
+        "availableLanguage": [
+          "en",
+          "zh"
+        ]
+      },
+      "description": "Trading company in Hefei, China, supplying industrial, new energy and home products to Europe.",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Unified Social Credit Code",
+        "value": "91340111MAKTN6U53L"
+      }
     },
-    "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "email": "sales@dajaria.com", "telephone": "+353 83 161 4664", "areaServed": "EU", "availableLanguage": ["en", "zh"] }
-  }
+    {
+      "@type": "WebSite",
+      "@id": "https://dajaria.com/#website",
+      "url": "https://dajaria.com/",
+      "name": "DAJARIA",
+      "alternateName": "dajaria.com",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://dajaria.com/#organization"
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -58,6 +95,7 @@
         <a href="#engineer">On site in the EU</a>
         <a href="#products">Products</a>
         <a href="#hefei">Hefei</a>
+        <a href="/company/">Company</a>
       </nav>
       <a class="btn" href="#contact">Send an enquiry</a>
     </div>
@@ -129,6 +167,7 @@
             <li>Machine tools</li>
             <li>Machining equipment</li>
             <li>Power tools</li>
+            <li><a href="/electric-screwdrivers/">Electric screwdrivers for assembly</a></li>
             <li>Tooling and consumables</li>
             <li>Wear parts and spare parts</li>
           </ul>
@@ -141,7 +180,7 @@
           <ul>
             <li>Solar panels</li>
             <li>Inverters</li>
-            <li>Energy storage</li>
+            <li><a href="/battery-storage/">Battery storage and fast chargers</a></li>
             <li>Cables and accessories</li>
           </ul>
         </article>
@@ -216,6 +255,12 @@
   <footer class="footer">
     <div class="wrap footer__in">
       <svg class="footer__logo" viewBox="0 0 533.66 100" role="img" aria-label="DAJARIA"><use href="#lockup"/></svg>
+      <nav class="footer__nav" aria-label="Pages">
+        <a href="/">Home</a>
+        <a href="/electric-screwdrivers/">Electric screwdrivers</a>
+        <a href="/battery-storage/">Battery storage</a>
+        <a href="/company/">Company</a>
+      </nav>
       <p>Hefei Dajaria Import &amp; Export Trading Co., Ltd. Registered in China.<br>This website uses no cookies and no tracking.</p>
     </div>
   </footer>

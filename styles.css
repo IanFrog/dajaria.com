@@ -129,6 +129,20 @@ main:focus { outline: 0; }
 .footer__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding-block: 2rem 2.5rem; }
 .footer__logo { --core: #F06AAE; width: 12rem; color: #fff; }
 
+/* Product and company pages */
+.intro { padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--section); }
+.intro h1 { max-width: 13em; } .intro .lead { margin-top: 1.5rem; }
+.intro--photo { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 2.5rem var(--col); align-items: center; }
+.intro--photo img { width: 100%; max-height: 34rem; object-fit: contain; }
+.table { margin-top: clamp(2rem, 4vw, 3rem); overflow-x: auto; }
+.table table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--navy); }
+.table caption { padding-bottom: .75rem; text-align: left; font-weight: 600; color: var(--navy); }
+.table th, .table td { padding: .85rem 1.5rem .85rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table th { font-weight: 600; color: var(--navy); }
+.two > h2 + div .lead { margin-top: 0; }
+.contact .tel { color: inherit; }
+.footer__nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
 @media (min-width: 1024px) and (max-width: 1279px) { .place .time { display: block; } }
 @media (max-width: 1023px) {
   .nav { display: none; }
@@ -153,8 +167,9 @@ main:focus { outline: 0; }
   .place--cork, .place--hefei { left: calc(50% + 1rem); right: auto; top: auto; transform: none; }
   .place--cork { bottom: auto; top: 8.28%; left: 50%; translate: -.8rem calc(-100% - .9rem); background: none; }
   .place--hefei { bottom: 8.28%; translate: 0 50%; }
-  .ways li, .two, .group--lead, .pair, .contact__top, .contact__who { grid-template-columns: minmax(0, 1fr); }
+  .ways li, .two, .intro--photo, .group--lead, .pair, .contact__top, .contact__who { grid-template-columns: minmax(0, 1fr); }
   .ways li { row-gap: .35rem; }
+  .table th, .table td { padding-right: 1rem; }
   .group--lead { gap: 2rem; } .pair img { width: 100%; }
 }
 /* 404 */

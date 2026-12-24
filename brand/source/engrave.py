@@ -7,7 +7,7 @@ from shapely.ops import unary_union
 from shapely import affinity as A
 n = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
 class Scene:
-    def __init__(s, gap=5): s.parts, s.gap = [], gap
+    def __init__(s, gap=5): s.parts, s.gap, s.ink = [], gap, []       # ink: outlines drawn as they are, hiding nothing
     def add(s, shape, lines, w="a"): s.parts.append((shape, lines, w)); return shape
     # fills -------------------------------------------------------------
     def v(s, shape, step=8, w="a"):
@@ -52,6 +52,7 @@ class Scene:
                     c = list(q.simplify(.35).coords); closed = c[0] == c[-1]
                     out[w] += "M"+" ".join(f"{n(a)} {n(b)}" for a, b in (c[:-1] if closed else c)) + ("Z" if closed else "")
             front = unary_union([front, shape])
+        for l, w in s.ink: out[w] += "M"+" ".join(f"{n(a)} {n(b)}" for a, b in l.simplify(.2).coords)
         return out
 def rr(x, y, w, h, r=8): return box(x+r, y+r, x+w-r, y+h-r).buffer(r, 8)
 def poly(*p): return Polygon(p)
@@ -130,5 +131,44 @@ def home():
     s.turn(500, [(306, 104), (330, 98), (360, 74), (384, 42), (392, 32), (400, 32)], 15, "b")
     s.turn(500, [(270, 78), (284, 76), (300, 66)], 15)
     return s.path()
-for name, size, d in (("industrial", "960 510", industrial()), ("energy", "640 410", energy()), ("home", "640 410", home())):
+
+# ---------------------------------------------------------------- OEM/ODM 960 x 510, ground at y=500: the drawing, the finished part, the customer's box
+def oem():
+    s = Scene()
+    def line(*g, w="a"):                                               # thin drawn outline on the sheet
+        s.ink += [(q, w) for q in g]
+    ring = lambda x, y, r: LineString([(x+r*np.cos(t), y+r*np.sin(t)) for t in np.radians(np.arange(0, 361, 4))])
+    seg = lambda *p: LineString(p)
+    # drawing sheet
+    s.v(box(20, 96, 440, 500), 8)
+    s.add(box(46, 122, 414, 474), [])
+    cx, cy = 168, 262
+    line(ring(cx, cy, 92), ring(cx, cy, 36), w="b"); line(ring(cx, cy, 43))
+    for a in np.radians(np.arange(30, 390, 60)): line(ring(cx+67*np.cos(a), cy+67*np.sin(a), 11))
+    for a, b in ((-108, -14), (-6, 6), (14, 108)): line(seg((cx+a, cy), (cx+b, cy)), seg((cx, cy+a), (cx, cy+b)))
+    # section beside it, hatched where the metal is cut
+    X = 316
+    for y0, y1 in ((cy-92, cy-36), (cy+36, cy+92)): s.d(box(X, y0, X+34, y1), 8, -45)
+    line(LineString(box(X, cy-92, X+34, cy+92).exterior.coords), w="b"); line(seg((X, cy-36), (X+34, cy-36)), seg((X, cy+36), (X+34, cy+36)))
+    # dimensions and title block
+    y = 392; line(seg((cx-92, y), (cx+92, y)), seg((cx-92, 366), (cx-92, y+8)), seg((cx+92, 366), (cx+92, y+8)))
+    line(seg((X, y), (X+34, y)), seg((X, 366), (X, y+8)), seg((X+34, 366), (X+34, y+8)))
+    s.h(box(286, 424, 402, 462), 7, "b"); s.h(box(58, 438, 180, 462), 7)
+    # the part, made
+    px, py, R = 590, 172, 132
+    s.rings(px, py, 52, R, 7, "b")
+    for a in np.radians(np.arange(30, 390, 60)): s.add(Point(px+94*np.cos(a), py+94*np.sin(a)).buffer(15, 32), []); line(ring(px+94*np.cos(a), py+94*np.sin(a), 14), w="b")
+    # spanner
+    y = 438
+    jaw = Point(516, y).buffer(56, 32).difference(poly((440, y-22), (508, y-22), (524, y-11), (524, y+11), (508, y+22), (440, y+22)))
+    s.h(unary_union([jaw, box(552, y-17, 650, y+17), Point(672, y).buffer(42, 32)]).difference(Point(672, y).buffer(19, 32)), 6, "b")
+    line(ring(672, y, 19), w="b")
+    # box with a blank label
+    x0, x1, yt, yb, dx, dy = 752, 900, 286, 500, 44, 40
+    s.h(poly((x0, yt-5), (x1, yt-5), (x1+dx, yt-dy), (x0+dx, yt-dy)), 7)
+    side = poly((x1+5, yt), (x1+dx, yt-dy+5), (x1+dx, yb-dy), (x1+5, yb)); s.v(side, 8)
+    s.v(box(x0, yt, x1, yb), 8, "b")
+    s.add(box(x0+30, 340, x1-30, 434), []); s.h(box(x0+42, 354, x1-42, 382), 7, "b"); s.h(box(x0+42, 398, x1-42, 420), 7)
+    return s.path()
+for name, size, d in (("industrial", "960 510", industrial()), ("energy", "640 410", energy()), ("home", "640 410", home()), ("oem", "960 510", oem())):
     open(f"{sys.argv[1]}/draw-{name}.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#0E2238" stroke-linejoin="round" viewBox="0 0 {size}"><path stroke-width="1.9" d="{d["a"]}"/><path stroke-width="3.2" d="{d["b"]}"/></svg>')

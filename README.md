@@ -13,7 +13,7 @@
 | `assets/` | 标志、图标、地图、产品线描图、字体 |
 | `brand/source/` | 标志、地图和线描图的生成脚本（不会发布到网站上） |
 
-改了 `styles.css` 或 `script.js` 后，把 `index.html` 和 `404.html` 里的 `?v=4` 改成下一个数字，访客才会立即看到新样式。
+改了 `styles.css` 或 `script.js` 后，把所有 `.html` 文件里对应的 `?v=` 改成下一个数字，访客才会立即看到新样式。
 
 **标志**：`logo.svg` 彩色，`logo-white.svg` 深色背景，`logo-black.svg` 和 `logo-white-mono.svg` 单色；`mark*.svg` 是不带文字的图形。
 小于 32 像素时用 `favicon.svg`。
